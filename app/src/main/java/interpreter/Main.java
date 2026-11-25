@@ -48,6 +48,11 @@ public class Main {
         menu.addCommand(new RunExampleCommand("4a","(no file name) "+Examples.EX4A.toString(),ctr4a));
         menu.addCommand(new RunExampleCommand("4b",Examples.EX4B.toString(),ctr4b));
         menu.addCommand(new RunExampleCommand("5",Examples.EX5.toString(),ctr5));
+        menu.addCommand(new RunExampleCommand("6",Examples.EX6.toString(),ctr6));
+        menu.addCommand(new RunExampleCommand("7",Examples.EX7.toString(),ctr7));
+        menu.addCommand(new RunExampleCommand("8",Examples.EX8.toString(),ctr8));
+        menu.addCommand(new RunExampleCommand("9",Examples.EX9.toString(),ctr9));
+        menu.addCommand(new RunExampleCommand("10",Examples.EX10.toString(),ctr10));
 
         menu.show();
     }

@@ -1,0 +1,423 @@
+---------------------------------------
+ExeStack:
+[(int v; (v = 4; ((while ((v > 0)) (print(v); v = (v - 1))); print(v))))]
+SymTable:
+{}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[int v, (v = 4; ((while ((v > 0)) (print(v); v = (v - 1))); print(v)))]
+SymTable:
+{}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[int v, (v = 4; ((while ((v > 0)) (print(v); v = (v - 1))); print(v)))]
+SymTable:
+{}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(v = 4; ((while ((v > 0)) (print(v); v = (v - 1))); print(v)))]
+SymTable:
+{v=0}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(v = 4; ((while ((v > 0)) (print(v); v = (v - 1))); print(v)))]
+SymTable:
+{v=0}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = 4, ((while ((v > 0)) (print(v); v = (v - 1))); print(v))]
+SymTable:
+{v=0}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = 4, ((while ((v > 0)) (print(v); v = (v - 1))); print(v))]
+SymTable:
+{v=0}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[((while ((v > 0)) (print(v); v = (v - 1))); print(v))]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[((while ((v > 0)) (print(v); v = (v - 1))); print(v))]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=4}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=3}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=2}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(print(v); v = (v - 1)), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v), v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[v = (v - 1), (while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=1}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[(while ((v > 0)) (print(v); v = (v - 1))), print(v)]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v)]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[print(v)]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1]
+Heap:
+
+---------------------------------------
+ExeStack:
+[]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1, 0]
+Heap:
+
+---------------------------------------
+ExeStack:
+[]
+SymTable:
+{v=0}
+Out:
+[4, 3, 2, 1, 0]
+Heap:
+

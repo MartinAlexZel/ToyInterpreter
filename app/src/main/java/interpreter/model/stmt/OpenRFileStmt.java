@@ -18,8 +18,9 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
+        var heap = state.getHeap();
 
-        IValue val = exp.eval(symTable);
+        IValue val = exp.eval(symTable,heap);
 
         if (!val.getType().equals(new StringType())) {
             throw new StatementException("Expression evaluation in OpenRFile is not a string type");
@@ -31,7 +32,6 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
         if (fileTable.isDefined(filePath)) {
             throw new StatementException("File " + filePath + " is already opened");
         }
-
         try {
             BufferedReader reader = new BufferedReader(new FileReader(filePath));
             fileTable.put(filePath, reader);

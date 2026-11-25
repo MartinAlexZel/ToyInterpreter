@@ -16,9 +16,10 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
+        var heap = state.getHeap();
 
         // Eval to get the file path
-        IValue val = exp.eval(symTable);
+        IValue val = exp.eval(symTable,heap);
         if (!val.getType().equals(new StringType())) {
             throw new StatementException("Expression evaluation in CloseRFile is not a string type");
         }

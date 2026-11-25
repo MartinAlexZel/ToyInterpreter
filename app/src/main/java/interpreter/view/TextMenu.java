@@ -24,11 +24,11 @@ public class TextMenu {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             printMenu();
-            System.out.print("Input option: ");
+            IO.print("Input option: ");
             String key = scanner.nextLine();
             Command com = commands.get(key);
             if (com == null) {
-                System.out.println("Invalid Option");
+                IO.println("Invalid Option");
                 continue;
             }
             com.execute();

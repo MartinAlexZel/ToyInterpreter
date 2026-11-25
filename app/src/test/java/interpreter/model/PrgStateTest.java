@@ -1,9 +1,6 @@
 package interpreter.model;
 
-import interpreter.model.adt.FileTable;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
+import interpreter.model.adt.*;
 import interpreter.model.stmt.NopStmt;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +11,7 @@ class PrgStateTest {
     @Test
     void testPrgStateInitialization() {
         NopStmt program = new NopStmt();
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new FileTable(), program);
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),new FileTable(),new MyHeap(), program);
 
         assertNotNull(state.getExeStack());
         assertNotNull(state.getSymTable());

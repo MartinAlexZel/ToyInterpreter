@@ -2,10 +2,7 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.adt.FileTable;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
+import interpreter.model.adt.*;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
@@ -21,10 +18,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class OpenRFileStmtTest {
     private PrgState state;
+    @TempDir
+    Path tempDir;
 
     @BeforeEach
     void setUp() {
-        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new NopStmt());
+        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), new NopStmt());
         try {
             state.getExeStack().pop(); // Remove initial NopStmt
         } catch (Exception ignored) {}
@@ -39,7 +38,7 @@ class OpenRFileStmtTest {
     }
 
     @Test
-    void testOpenRFileAlreadyExistsThrows(@TempDir Path tempDir) throws IOException {
+    void testOpenRFileAlreadyExistsThrows() throws IOException {
         // Case 2: The file is already opened / already exists in the FileTable
         File tempFile = tempDir.resolve("duplicate.txt").toFile();
         assertTrue(tempFile.createNewFile());
@@ -53,6 +52,9 @@ class OpenRFileStmtTest {
         // Trying to open the same file again should throw an exception
         var ex = assertThrows(StatementException.class, () -> stmt.execute(state));
         assertTrue(ex.getMessage().contains("is already open"));
+        IStmt stmt1 = new CloseRFileStmt(new ValueExp(new StringValue(filePath)));
+        stmt1.execute(state);
+
     }
 
     @Test
@@ -66,8 +68,9 @@ class OpenRFileStmtTest {
     }
 
     @Test
-    void testValidOpenRFile(@TempDir Path tempDir) throws IOException {
+    void testValidOpenRFile() throws IOException {
         // Additional test: Successfully opening a valid temporary file using @TempDir
+
         File tempFile = tempDir.resolve("valid_test.in").toFile();
         assertTrue(tempFile.createNewFile());
 
@@ -78,5 +81,8 @@ class OpenRFileStmtTest {
 
         // Verify that the file was successfully added to the FileTable
         assertTrue(state.getFileTable().isDefined(filePath));
+        IStmt stmt1 = new CloseRFileStmt(new ValueExp(new StringValue(filePath)));
+        stmt1.execute(state);
+
     }
 }

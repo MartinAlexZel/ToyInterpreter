@@ -2,10 +2,7 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.adt.FileTable;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
+import interpreter.model.adt.*;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
@@ -23,10 +20,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CloseRFileStmtTest {
     private PrgState state;
+    @TempDir
+    Path tempDir;
 
     @BeforeEach
     void setUp() {
-        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new NopStmt());
+        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), new NopStmt());
         try {
             state.getExeStack().pop(); // Remove initial NopStmt
         } catch (Exception ignored) {}
@@ -70,7 +69,7 @@ class CloseRFileStmtTest {
     }
 
     @Test
-    void testValidCloseRFileWithTempDir(@TempDir Path tempDir) throws Exception {
+    void testValidCloseRFileWithTempDir() throws Exception {
         // Additional test: verifying successful closure of a real temporary file using @TempDir
         File tempFile = tempDir.resolve("real_temp_file.txt").toFile();
         assertTrue(tempFile.createNewFile());

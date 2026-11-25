@@ -31,14 +31,14 @@ public class Controller {
         repo.logPrgStateExec();
 
         if (displayFlag) {
-            System.out.println(prg);
+            IO.println(prg);
         }
         while (!prg.getExeStack().isEmpty()) {
             oneStep(prg);
             //log after very step
             repo.logPrgStateExec();
             if (displayFlag) {
-                System.out.println(prg);
+                IO.println(prg);
             }
         }
     }

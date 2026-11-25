@@ -10,11 +10,12 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
     @Override
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
+        var heap = state.getHeap();
         if (!symTable.isDefined(id)) {
             throw new StatementException("variable " + id + " was not declared");
         }
 
-        IValue val = exp.eval(symTable);
+        IValue val = exp.eval(symTable,heap);
         IValue declaredVal = symTable.lookup(id);
 
         if (!val.getType().equals(declaredVal.getType())) {

@@ -1,13 +1,11 @@
 package interpreter.model;
 
-import interpreter.model.adt.IDictionary;
-import interpreter.model.adt.IFileTable;
-import interpreter.model.adt.IList;
-import interpreter.model.adt.IStack;
+import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 
 import java.io.BufferedReader;
+import java.util.TreeMap;
 
 public class PrgState {
     private IStack<IStmt> exeStack;
@@ -15,15 +13,21 @@ public class PrgState {
     private IList<IValue> out;
     private final IStmt originalProgram;
     private IFileTable<String, BufferedReader> fileTable;
+    private IHeap heap;
 
-    public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable, IList<IValue> out,IFileTable<String,BufferedReader> fileTable, IStmt program) {
+    public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable, IList<IValue> out,
+                    IFileTable<String,BufferedReader> fileTable, IHeap heap, IStmt program) {
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
         this.originalProgram = program;
         this.exeStack.push(program);
         this.fileTable = fileTable;
+        this.heap = heap;
 
+    }
+    public IHeap getHeap() {
+        return heap;
     }
 
     public IFileTable<String, BufferedReader> getFileTable() {
@@ -48,6 +52,10 @@ public class PrgState {
         sb.append("ExeStack:\n").append(exeStack).append("\n");
         sb.append("SymTable:\n").append(symTable).append("\n");
         sb.append("Out:\n").append(out).append("\n");
+        sb.append("Heap:\n");
+        new TreeMap<>(heap.getContent()).forEach((addr, val) ->
+                sb.append(addr).append(" --> ").append(val).append("\n")
+        );
         return sb.toString();
     }
 }

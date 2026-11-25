@@ -3,10 +3,7 @@ package interpreter.model.stmt;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.adt.FileTable;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
+import interpreter.model.adt.*;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
@@ -25,10 +22,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReadFileStmtTest {
     private PrgState state;
+    @TempDir
+    Path tempDir;
 
     @BeforeEach
     void setUp() {
-        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new NopStmt());
+        state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), new NopStmt());
         try {
             state.getExeStack().pop(); // Remove initial NopStmt
         } catch (Exception ignored) {}
@@ -67,7 +66,7 @@ class ReadFileStmtTest {
     }
 
     @Test
-    void testLineNotAnIntegerThrows(@TempDir Path tempDir) throws IOException {
+    void testLineNotAnIntegerThrows() throws IOException {
         // Case 4: The line read from file is not a valid integer (e.g., "abc") using @TempDir
         File tempFile = tempDir.resolve("invalid_number.txt").toFile();
         java.nio.file.Files.writeString(tempFile.toPath(), "abc\n");
@@ -80,10 +79,12 @@ class ReadFileStmtTest {
         IStmt stmt = new ReadFileStmt(new ValueExp(new StringValue(filePath)), "varInt");
         var ex = assertThrows(StatementException.class, () -> stmt.execute(state));
         assertEquals("Line read from file is not a valid integer", ex.getMessage());
+        IStmt stmt1 = new CloseRFileStmt(new ValueExp(new StringValue(filePath)));
+        stmt1.execute(state);
     }
 
     @Test
-    void testValidReadAndEofAsZero(@TempDir Path tempDir) throws Exception {
+    void testValidReadAndEofAsZero() throws Exception {
         // Additional test: Successfully reading an integer and handling EOF (returning 0) using @TempDir
         File tempFile = tempDir.resolve("numbers.txt").toFile();
         java.nio.file.Files.writeString(tempFile.toPath(), "42\n");
@@ -102,5 +103,7 @@ class ReadFileStmtTest {
         // Second read : should set variable to 0
         stmt.execute(state);
         assertEquals(new IntValue(0), state.getSymTable().lookup("res"));
+        IStmt stmt1 = new CloseRFileStmt(new ValueExp(new StringValue(filePath)));
+        stmt1.execute(state);
     }
 }

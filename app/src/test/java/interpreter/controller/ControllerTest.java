@@ -3,10 +3,7 @@ package interpreter.controller;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.adt.FileTable;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
+import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IntValue;
 import interpreter.repository.Repository;
@@ -23,7 +20,7 @@ class ControllerTest {
     private PrgState run(IStmt program, Path tempDir) throws MyException {
         String logFilePath = tempDir.resolve("test_log.txt").toString();
 
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), program);
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), program);
         new Controller(new Repository(state, logFilePath), false).allStep();
         return state;
     }
@@ -53,7 +50,7 @@ class ControllerTest {
     void oneStepOnEmptyStackThrows(@TempDir Path tempDir) {
         String logFilePath = tempDir.resolve("empty_stack_log.txt").toString();
 
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), Examples.EX1);
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), Examples.EX1);
         try {
             state.getExeStack().pop();
         } catch (Exception ignored) {}

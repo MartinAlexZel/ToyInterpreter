@@ -3,7 +3,9 @@ package interpreter.model.exp;
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyHeap;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,23 +15,25 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class VarExpTest {
     private IDictionary<String, IValue> symTable;
+    private IHeap heap;
 
     @BeforeEach
     void setUp() {
         symTable = new MyDictionary<>();
+        heap = new MyHeap();
     }
 
     @Test
     void testVarExpEval() throws MyException {
         symTable.put("x", new IntValue(50));
         IExp exp = new VarExp("x");
-        assertEquals(new IntValue(50), exp.eval(symTable));
+        assertEquals(new IntValue(50), exp.eval(symTable,heap));
     }
 
     @Test
     void testUndefinedVarThrows() {
         IExp exp = new VarExp("y");
-        var ex = assertThrows(ExpressionException.class, () -> exp.eval(symTable));
+        var ex = assertThrows(ExpressionException.class, () -> exp.eval(symTable,heap));
         assertEquals("variable y is not defined", ex.getMessage());
     }
 }

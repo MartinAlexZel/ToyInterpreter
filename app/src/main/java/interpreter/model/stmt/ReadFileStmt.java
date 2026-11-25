@@ -18,6 +18,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
+        var heap = state.getHeap();
 
         // Check if the var is declared in the symTable and if it is an int
         if (!symTable.isDefined(varName)) {
@@ -28,7 +29,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         }
 
         //Eval expression to get the file path f
-        IValue val = exp.eval(symTable);
+        IValue val = exp.eval(symTable,heap);
         if (!val.getType().equals(new StringType())) {
             throw new StatementException("Expression evaluation in ReadFile is not a string type");
         }

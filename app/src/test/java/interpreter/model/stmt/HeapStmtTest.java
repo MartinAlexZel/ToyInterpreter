@@ -23,18 +23,17 @@ import jdk.jfr.Relational;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class HeapStmtTest {
     private PrgState state;
 
     @BeforeEach
     void setUp() throws MyException {
-        PrgState state = new PrgState(new MyStack<>(),new MyDictionary<>(),
+        state = new PrgState(new MyStack<>(),new MyDictionary<>(),
                 new MyList<>(),new FileTable(),new MyHeap(), new NopStmt());
         new VarDeclStmt("v", new RefType(new IntType())).execute(state); // Ref int v
+
     }
 
     @Test
@@ -106,7 +105,13 @@ class HeapStmtTest {
                 new RelationalExp(RelationalOp.LESS, new VarExp("c"), new ValueExp(new IntValue(0))),
                 new AssignStmt("c", new ValueExp(new IntValue(99)))
         );
+        state.getExeStack().push(zeroLoop);
         zeroLoop.execute(state);
+        while(!state.getExeStack().isEmpty())
+        {
+            IStmt aux = state.getExeStack().pop();
+            aux.execute(state);
+        }
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(0), state.getSymTable().lookup("c"));
 

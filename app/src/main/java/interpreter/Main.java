@@ -25,6 +25,21 @@ public class Main {
         PrgState state5 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX5);
         Controller ctr5 = new Controller(new Repository(state5,"log5.txt"), true);
 
+        PrgState state6 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX6);
+        Controller ctr6 = new Controller(new Repository(state6,"log6.txt"), true);
+
+        PrgState state7 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX7);
+        Controller ctr7 = new Controller(new Repository(state7,"log7.txt"), true);
+
+        PrgState state8 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX8);
+        Controller ctr8 = new Controller(new Repository(state8,"log8.txt"), true);
+
+        PrgState state9 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX9);
+        Controller ctr9 = new Controller(new Repository(state9,"log9.txt"), true);
+
+        PrgState state10 = new PrgState(new MyStack<>(),new MyDictionary<>(),new MyList<>(),new FileTable(),new MyHeap(),Examples.EX10);
+        Controller ctr10 = new Controller(new Repository(state10,"log10.txt"), true);
+
         TextMenu menu = new TextMenu();
         menu.addCommand(new ExitCommand("0", "exit"));
         menu.addCommand(new RunExampleCommand("1", Examples.EX1.toString(), ctr1));

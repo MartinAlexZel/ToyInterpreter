@@ -25,21 +25,19 @@ public class Controller {
         return crtStmt.execute(state);
     }
 
-    public void allStep() throws RepoException,MyException {
+    public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
-        //Initial log
         repo.logPrgStateExec();
-
-        if (displayFlag) {
-            IO.println(prg);
-        }
         while (!prg.getExeStack().isEmpty()) {
             oneStep(prg);
-            //log after very step
             repo.logPrgStateExec();
-            if (displayFlag) {
-                IO.println(prg);
-            }
+            prg.getHeap().setContent(
+                    GarbageCollector.safeGarbageCollector(
+                            GarbageCollector.getAddrFromSymTable(prg.getSymTable().getContent().values()),
+                            prg.getHeap().getContent()
+                    )
+            );
+            repo.logPrgStateExec();
         }
     }
 }

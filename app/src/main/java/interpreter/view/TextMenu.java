@@ -1,5 +1,8 @@
 package interpreter.view;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.RepoException;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -24,14 +27,18 @@ public class TextMenu {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             printMenu();
-            IO.print("Input option: ");
+            System.out.print("Input option: ");
             String key = scanner.nextLine();
             Command com = commands.get(key);
             if (com == null) {
-                IO.println("Invalid Option");
+                System.out.println("Invalid Option");
                 continue;
             }
-            com.execute();
+            try {
+                com.execute();
+            } catch (MyException | RepoException | InterruptedException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
     }
 }

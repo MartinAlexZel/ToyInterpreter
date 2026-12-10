@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ControllerTest {
 
-    private PrgState run(IStmt program, Path tempDir) throws MyException {
+    private PrgState run(IStmt program, Path tempDir) throws MyException, InterruptedException {
         String logFilePath = tempDir.resolve("test_log.txt").toString();
 
         PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new MyHeap(), program);
@@ -26,21 +26,21 @@ class ControllerTest {
     }
 
     @Test
-    void example1PrintsTwo(@TempDir Path tempDir) throws MyException {
+    void example1PrintsTwo(@TempDir Path tempDir) throws MyException, InterruptedException {
         PrgState state = run(Examples.EX1, tempDir);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
 
     @Test
-    void example2PrintsEighteen(@TempDir Path tempDir) throws MyException {
+    void example2PrintsEighteen(@TempDir Path tempDir) throws MyException, InterruptedException {
         PrgState state = run(Examples.EX2, tempDir);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(18), state.getOut().get(0));
     }
 
     @Test
-    void example3PrintsTwo(@TempDir Path tempDir) throws MyException {
+    void example3PrintsTwo(@TempDir Path tempDir) throws MyException, InterruptedException {
         PrgState state = run(Examples.EX3, tempDir);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(2), state.getOut().get(0));
@@ -48,8 +48,6 @@ class ControllerTest {
 
     @Test
     void oneStepOnEmptyStackThrows(@TempDir Path tempDir) {
-        String logFilePath = tempDir.resolve("empty_stack_log.txt").toString();
-
         PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new MyHeap(), Examples.EX1);
         try {
             state.getExeStack().pop();

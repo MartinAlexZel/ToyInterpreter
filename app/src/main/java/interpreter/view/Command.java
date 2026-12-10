@@ -12,7 +12,7 @@ public abstract class Command {
         this.description = description;
     }
 
-    public abstract void execute()  throws MyException, RepoException;
+    public abstract void execute() throws MyException, RepoException, InterruptedException;
 
     public String getKey() { return key; }
     public String getDescription() { return description; }

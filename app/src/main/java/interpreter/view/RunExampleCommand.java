@@ -16,7 +16,7 @@ public class RunExampleCommand extends Command {
     public void execute() throws MyException, RepoException {
         try {
             controller.allStep();
-        } catch (MyException e) {
+        } catch (MyException | InterruptedException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }

@@ -9,7 +9,7 @@ import interpreter.model.value.IntValue;
 import interpreter.repository.Repository;
 import interpreter.view.Examples;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir; // <--- Import for JUnit 5 TempDir
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
 
@@ -20,7 +20,7 @@ class ControllerTest {
     private PrgState run(IStmt program, Path tempDir) throws MyException {
         String logFilePath = tempDir.resolve("test_log.txt").toString();
 
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), program);
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new MyHeap(), program);
         new Controller(new Repository(state, logFilePath), false).allStep();
         return state;
     }
@@ -50,13 +50,12 @@ class ControllerTest {
     void oneStepOnEmptyStackThrows(@TempDir Path tempDir) {
         String logFilePath = tempDir.resolve("empty_stack_log.txt").toString();
 
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(),new MyHeap(), Examples.EX1);
+        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new FileTable(), new MyHeap(), Examples.EX1);
         try {
             state.getExeStack().pop();
         } catch (Exception ignored) {}
 
-        Controller ctr = new Controller(new Repository(state, logFilePath), false);
-        var ex = assertThrows(StatementException.class, () -> ctr.oneStep(state));
+        var ex = assertThrows(StatementException.class, state::oneStep);
         assertEquals("program state stack is empty", ex.getMessage());
     }
 }

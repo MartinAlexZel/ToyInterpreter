@@ -11,23 +11,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Repository implements IRepository {
-    private final List<PrgState> states;
+    private List<PrgState> prgList;
     private final String logFilePath;
+
     public Repository(PrgState initialState, String logFilePath) {
-        this.states = new ArrayList<>();
-        this.states.add(initialState);
+        this.prgList = new ArrayList<>();
+        this.prgList.add(initialState);
         this.logFilePath = logFilePath;
     }
 
     @Override
-    public PrgState getCrtPrg() {
-        return states.get(0);
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(prgList);
     }
 
     @Override
-    public void logPrgStateExec() throws RepoException {
+    public void setPrgList(List<PrgState> prgList) {
+        this.prgList = new ArrayList<>(prgList);
+    }
+
+    @Override
+    public void logPrgStateExec(PrgState state) throws RepoException {
         try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
-            logFile.println(getCrtPrg().toString());
+            logFile.println(state.toLogString());
         } catch (IOException e) {
             throw new RepoException("Error writing to log file: " + e.getMessage());
         }

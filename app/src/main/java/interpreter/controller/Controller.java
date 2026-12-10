@@ -2,11 +2,13 @@ package interpreter.controller;
 
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IHeap;
 import interpreter.repository.IRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -28,6 +30,16 @@ public class Controller {
         return inPrgList.stream()
                 .filter(PrgState::isNotCompleted)
                 .collect(Collectors.toList());
+    }
+
+    private void collectGarbage(List<PrgState> prgList) {
+        Set<Integer> roots = GarbageCollector.getAddrFromSymTable(
+                prgList.stream()
+                        .flatMap(p -> p.getSymTable().getContent().values().stream())
+                        .toList()
+        );
+        IHeap heap = prgList.getFirst().getHeap();
+        heap.setContent(GarbageCollector.safeGarbageCollector(roots, heap.getContent()));
     }
 
     void oneStepForAllPrg(List<PrgState> prgList) throws MyException, InterruptedException {
@@ -71,6 +83,7 @@ public class Controller {
         try {
             List<PrgState> prgList = removeCompletedPrg(repo.getPrgList());
             while (!prgList.isEmpty()) {
+                collectGarbage(prgList);
                 oneStepForAllPrg(prgList);
                 prgList = removeCompletedPrg(repo.getPrgList());
             }

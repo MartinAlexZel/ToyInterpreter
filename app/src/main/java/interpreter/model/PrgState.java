@@ -94,7 +94,10 @@ public class PrgState {
         sb.append("---------------------------------------\n");
         sb.append("Id: ").append(id).append("\n");
         sb.append("ExeStack:\n").append(exeStack).append("\n");
-        sb.append("SymTable:\n").append(symTable).append("\n");
+        sb.append("SymTable:\n");
+        new TreeMap<>(symTable.getContent()).forEach((name, val) ->
+                sb.append(name).append(" --> ").append(val).append("\n")
+        );
         sb.append("Out:\n").append(out).append("\n");
         sb.append("FileTable:\n").append(fileTable).append("\n");
         sb.append("Heap:\n");
@@ -110,7 +113,10 @@ public class PrgState {
         sb.append("---------------------------------------\n");
         sb.append("Id: ").append(id).append("\n");
         sb.append("ExeStack:\n").append(exeStack).append("\n");
-        sb.append("SymTable:\n").append(symTable).append("\n");
+        sb.append("SymTable:\n");
+        new TreeMap<>(symTable.getContent()).forEach((name, val) ->
+                sb.append(name).append(" --> ").append(val).append("\n")
+        );
         sb.append("Out:\n").append(out).append("\n");
         sb.append("Heap:\n");
         new TreeMap<>(heap.getContent()).forEach((addr, val) ->

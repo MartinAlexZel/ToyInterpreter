@@ -61,6 +61,7 @@ public class Examples {
                     )
             )
     );
+
     public static IStmt fileExample(String fileName) {
         return new CompStmt(
                 new VarDeclStmt("varf", new StringType()),
@@ -88,9 +89,11 @@ public class Examples {
                 )
         );
     }
+
     // EX4: Reads two integers from "test.in" and prints them (expected: 15, 50 or 0, 0 if empty)
     public static final IStmt EX4B = fileExample("test.in");
     public static final IStmt EX4A = fileExample("empty.in");
+
     // EX5: int a; int b; a = 5; b = 7; if (a < b) then print(a) else print(b) (expected: 5)
     public static final IStmt EX5 = new CompStmt(
             new VarDeclStmt("a", new IntType()),
@@ -109,6 +112,7 @@ public class Examples {
                     )
             )
     );
+
     // Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(v); print(a)
     public static final IStmt EX6 =
             new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
@@ -158,4 +162,20 @@ public class Examples {
                                             new AssignStmt("v", new ArithExp(ArithOp.SUB,
                                                     new VarExp("v"), new ValueExp(new IntValue(1)))))),
                                     new PrintStmt(new VarExp("v")))));
+
+    // Ex11: int v; Ref int a; v = 10; new(a, 22);
+    // fork(wH(a, 30); v = 32; print(v); print(rH(a)));
+    // print(v); print(rH(a))
+    public static final IStmt EX11 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                            new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(10))),
+                                    new CompStmt(new NewStmt("a", new ValueExp(new IntValue(22))),
+                                            new CompStmt(new ForkStmt(
+                                                    new CompStmt(new WriteHeapStmt("a", new ValueExp(new IntValue(30))),
+                                                            new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(32))),
+                                                                    new CompStmt(new PrintStmt(new VarExp("v")),
+                                                                            new PrintStmt(new ReadHeapExp(new VarExp("a"))))))),
+                                                    new CompStmt(new PrintStmt(new VarExp("v")),
+                                                            new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
 }

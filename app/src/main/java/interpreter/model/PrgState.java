@@ -37,6 +37,17 @@ public class PrgState {
         this.id = newId();
     }
 
+    public static PrgState of(IStmt program) {
+        return new PrgState(
+                new MyStack<>(),
+                new MyDictionary<>(),
+                new MyList<>(),
+                new FileTable(),
+                new MyHeap(),
+                program
+        );
+    }
+
     public int getId() {
         return id;
     }

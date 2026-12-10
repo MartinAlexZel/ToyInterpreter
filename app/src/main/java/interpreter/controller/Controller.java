@@ -1,7 +1,6 @@
 package interpreter.controller;
 
 import interpreter.exceptions.MyException;
-import interpreter.exceptions.RepoException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
@@ -22,7 +21,8 @@ public class Controller {
             throw new StatementException("program state stack is empty");
         }
         IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
+        crtStmt.execute(state);
+        return state;
     }
 
     public void allStep() throws MyException {

@@ -12,10 +12,11 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
         var heap = state.getHeap();
@@ -29,7 +30,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         }
 
         //Eval expression to get the file path f
-        IValue val = exp.eval(symTable,heap);
+        IValue val = exp.eval(symTable, heap);
         if (!val.getType().equals(new StringType())) {
             throw new StatementException("Expression evaluation in ReadFile is not a string type");
         }
@@ -61,7 +62,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
         symTable.update(varName, new IntValue(n));
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

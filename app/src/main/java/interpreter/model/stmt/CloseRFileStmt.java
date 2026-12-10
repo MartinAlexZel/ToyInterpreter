@@ -10,16 +10,17 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record CloseRFileStmt(IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
         var heap = state.getHeap();
 
         // Eval to get the file path
-        IValue val = exp.eval(symTable,heap);
+        IValue val = exp.eval(symTable, heap);
         if (!val.getType().equals(new StringType())) {
             throw new StatementException("Expression evaluation in CloseRFile is not a string type");
         }
@@ -42,7 +43,7 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
             throw new StatementException("Could not close file: " + filePath + " (" + e.getMessage() + ")");
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

@@ -6,16 +6,18 @@ import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
 
+import java.util.Optional;
+
 public record AssignStmt(String id, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var heap = state.getHeap();
         if (!symTable.isDefined(id)) {
             throw new StatementException("variable " + id + " was not declared");
         }
 
-        IValue val = exp.eval(symTable,heap);
+        IValue val = exp.eval(symTable, heap);
         IValue declaredVal = symTable.lookup(id);
 
         if (!val.getType().equals(declaredVal.getType())) {
@@ -23,7 +25,7 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
         }
 
         symTable.update(id, val);
-        return state;
+        return Optional.empty();
     }
 
     @Override
